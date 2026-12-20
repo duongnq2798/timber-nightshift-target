@@ -70,7 +70,7 @@ export interface VlmPlanSummary {
 const OUTPUT_TAIL_CHARS = 2000;
 const PACKAGE_DIRS = [".", "source-scraper", "model-builder", "texture-pipeline", "orchestrator"];
 const SCULPT_SUMMARY_PATTERN = /Summary:\s*(\d+) sculpt\(s\),\s*(\d+) to generate/;
-const DETAIL_PLAN_PATTERN = /plannedCalls=(\d+).*?estimatedCostUsd=\$([0-9]+(?:\.[0-9]+)?)/;
+const DETAIL_PLAN_PATTERN = /plannedCalls=(\d+)(?!\d).*?estimatedCostUsd=\$(\d+(?:\.\d+)?)/;
 const VLM_PLAN_PATTERN = /renders=(\d+)\s+references=(\d+)\s+missingViews=(\d+)/;
 
 /**

@@ -9,15 +9,47 @@ export type Fact = {
   sourceIds: string[];
 };
 
-const FACT_LINE =
-  /^\s*-\s*\[(F\d+)\](.*?)\|\|(.*?)\(sources:([^)]*)\)\s*$/u;
+const FACT_HEAD = /^\s*-\s*\[(F\d+)\]/u;
+const LINE_TERMINATOR = /[\n\r\u2028\u2029]/u;
+const SOURCES_OPEN = "(sources:";
+
+type FactLineParts = { id: string; vi: string; en: string; sources: string };
+
+/**
+ * Linear-time equivalent of
+ * `^\s*-\s*\[(F\d+)\](.*?)\|\|(.*?)\(sources:([^)]*)\)\s*$`.
+ */
+function parseFactLine(line: string): FactLineParts | null {
+  const head = FACT_HEAD.exec(line);
+  if (head === null) return null;
+  const rest = line.slice(head[0].length);
+  const sep = rest.indexOf("||");
+  if (sep === -1) return null;
+  const vi = rest.slice(0, sep);
+  if (LINE_TERMINATOR.test(vi)) return null;
+  const tail = rest.slice(sep + 2);
+  const trimmed = tail.trimEnd();
+  if (!trimmed.endsWith(")")) return null;
+  const close = trimmed.length - 1;
+  const previousClose = tail.lastIndexOf(")", close - 1);
+  const open = tail.indexOf(SOURCES_OPEN, previousClose + 1);
+  if (open === -1 || open + SOURCES_OPEN.length > close) return null;
+  const en = tail.slice(0, open);
+  if (LINE_TERMINATOR.test(en)) return null;
+  return {
+    id: head[1],
+    vi,
+    en,
+    sources: tail.slice(open + SOURCES_OPEN.length, close),
+  };
+}
 
 export function parseFacts(md: string): Fact[] {
   const facts: Fact[] = [];
   for (const line of md.split(/\r?\n/)) {
-    const match = FACT_LINE.exec(line);
-    if (match === null) continue;
-    const [, id, vi, en, sources] = match;
+    const parts = parseFactLine(line);
+    if (parts === null) continue;
+    const { id, vi, en, sources } = parts;
     facts.push({
       id,
       vi: vi.trim(),

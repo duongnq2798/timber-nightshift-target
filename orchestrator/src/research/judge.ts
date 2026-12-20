@@ -348,7 +348,7 @@ function parseVerdict(rawVerdict: string, claimId: string): JudgeVerdict {
 
 function extractJsonObject(text: string): string {
   const trimmed = text.trim();
-  const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const fenceMatch = trimmed.match(/```(?:json)?([\s\S]*?)```/i);
   const candidate = fenceMatch?.[1]?.trim() ?? trimmed;
   const start = candidate.indexOf("{");
   const end = candidate.lastIndexOf("}");

@@ -440,7 +440,7 @@ async function readExistingSourceBlocks(
   for (const block of parseExistingSourceBlocks(raw)) {
     const idTaken = block.id !== undefined && incomingIds.has(block.id);
     const urlTaken = block.url !== undefined && incomingUrls.has(block.url);
-    const provider = /^\s+discovery_provider:\s*(\S+)/mu.exec(block.block)?.[1];
+    const provider = /^[ \t]+discovery_provider:\s*(\S+)/mu.exec(block.block)?.[1];
     const discoveredByEarlierRun = provider !== undefined && provider !== CURATED_PROVIDER;
     if (!idTaken && !urlTaken) {
       // An entry an earlier run discovered and this run did not find again is obsolete:

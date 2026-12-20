@@ -10,7 +10,7 @@ export type Fact = {
 };
 
 const FACT_LINE =
-  /^\s*-\s*\[(F\d+)\]\s*(.*?)\s*\|\|\s*(.*?)\s*\(sources:\s*([^)]*)\)\s*$/u;
+  /^\s*-\s*\[(F\d+)\](.*?)\|\|(.*?)\(sources:([^)]*)\)\s*$/u;
 
 export function parseFacts(md: string): Fact[] {
   const facts: Fact[] = [];

@@ -183,7 +183,7 @@ function walkImages(dir: string, maxDepth: number, depth = 0): string[] {
       files.push(full);
     }
   }
-  return files.sort();
+  return files.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
 function walkPhotoDirs(dir: string, monument: string, maxDepth: number, depth = 0): string[] {

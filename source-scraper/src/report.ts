@@ -113,8 +113,8 @@ export function diffBuildings(
         current: curr.status,
       });
     }
-    const baseSources = [...base.sourceIds].sort().join(", ");
-    const currSources = [...curr.sourceIds].sort().join(", ");
+    const baseSources = [...base.sourceIds].sort((a, b) => a.localeCompare(b)).join(", ");
+    const currSources = [...curr.sourceIds].sort((a, b) => a.localeCompare(b)).join(", ");
     if (baseSources !== currSources) {
       diffs.push({
         key,

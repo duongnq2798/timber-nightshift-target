@@ -85,7 +85,7 @@ function listImages(dir: string): string[] {
   return entries
     .map((name) => path.join(dir, name))
     .filter((file) => isImageFile(file) && isFile(file))
-    .sort();
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
 function listVersionDirs(shotsRoot: string): string[] {

@@ -207,7 +207,7 @@ function walkPhotoDirs(dir: string, monument: string, maxDepth: number, depth = 
     }
     found.push(...walkPhotoDirs(full, monument, maxDepth, depth + 1));
   }
-  return found.sort();
+  return found.sort((a, b) => a.localeCompare(b));
 }
 
 function labelCoverage(entries: readonly ShotEntry[]): number {

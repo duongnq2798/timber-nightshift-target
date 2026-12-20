@@ -136,7 +136,11 @@ const STRUCTURAL_CRITERIA = new Set(["C2_silhouette_fidelity", "C5_cad_alignment
 export function defectFingerprint(defects: readonly CadRebuildPartDefect[]): string {
   const lines = defects
     .map((defect) => `${defect.partId}|${defect.kind}|${defect.detail}`)
-    .sort();
+    .sort((a, b) => {
+      // Code-unit order, identical to the default sort, but explicit.
+      if (a === b) return 0;
+      return a < b ? -1 : 1;
+    });
   return createHash("sha256").update(lines.join("\n")).digest("hex");
 }
 

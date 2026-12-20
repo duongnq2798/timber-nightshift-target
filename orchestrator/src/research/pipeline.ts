@@ -391,7 +391,7 @@ function parseExistingSourceBlocks(yaml: string): ParsedYamlSource[] {
     });
   };
   for (const line of yaml.split(/\r?\n/)) {
-    if (/^sources:\s*(\[\])?\s*$/u.test(line)) {
+    if (/^sources:\s*(?:\[\]\s*)?$/u.test(line)) {
       inSources = line.startsWith("sources:") && !line.includes("[]");
       flush();
       current = undefined;

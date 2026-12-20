@@ -96,15 +96,23 @@ export interface CoverageReResearchSummary {
   costUsd: number;
 }
 
+function trimDashes(input: string, trimStart: boolean): string {
+  let start = 0;
+  let end = input.length;
+  if (trimStart) {
+    while (start < end && input[start] === "-") start++;
+  }
+  while (end > start && input[end - 1] === "-") end--;
+  return input.slice(start, end);
+}
+
 function slugify(input: string, maxLength = 60): string {
-  const slug = input
+  const dashed = input
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, maxLength)
-    .replace(/-+$/g, "");
+    .replace(/[^a-z0-9]+/g, "-");
+  const slug = trimDashes(trimDashes(dashed, true).slice(0, maxLength), false);
   return slug || "photo";
 }
 

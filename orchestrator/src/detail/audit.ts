@@ -122,7 +122,7 @@ export function buildComponentDetailAuditPrompt(
  */
 export function parseComponentDetailPlan(rawText: string): DetailPlan {
   const trimmed = rawText.trim();
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
+  const fenced = /```(?:json)?([\s\S]*?)```/i.exec(trimmed);
   const candidate = fenced?.[1]?.trim() ?? trimmed;
   let parsed: unknown;
   try {

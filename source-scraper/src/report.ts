@@ -66,7 +66,7 @@ export function diffBuildings(
       ...Object.keys(baseline.params),
       ...Object.keys(current.params),
     ]),
-  ].sort();
+  ].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
   for (const key of keys) {
     const base = baseline.params[key];

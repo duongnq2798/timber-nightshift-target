@@ -103,7 +103,14 @@ export function stageCaption(
 export function formatBuildNumber(value: number, lang: Lang): string {
   const digits = Math.max(0, Math.round(value)).toString();
   const separator = lang === "vi" ? " " : ",";
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+  return digits.replace(/\d+/g, (run) => {
+    let grouped = "";
+    for (let i = 0; i < run.length; i++) {
+      if (i > 0 && (run.length - i) % 3 === 0) grouped += separator;
+      grouped += run[i];
+    }
+    return grouped;
+  });
 }
 
 /** "412 / 1 640 cấu kiện" or "412 / 1,640 pieces". */

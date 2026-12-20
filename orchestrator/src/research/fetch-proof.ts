@@ -46,7 +46,29 @@ export interface ArchiveTextInput {
 const STRIP_BLOCK_PATTERN =
   /<(script|style|nav|footer|svg|noscript|template|head)\b[^>]*>[\s\S]*?<\/\1>/gi;
 const COMMENT_PATTERN = /<!--[\s\S]*?-->/g;
-const TAG_PATTERN = /<[^>]+>/g;
+
+/**
+ * Replace every `<...>` tag (at least one character between the brackets) with a space.
+ * Linear-time equivalent of `/<[^>]+>/g`, which backtracks quadratically on unclosed `<`.
+ */
+function replaceTags(input: string): string {
+  let output = "";
+  let position = 0;
+  while (position < input.length) {
+    const open = input.indexOf("<", position);
+    if (open === -1) break;
+    const close = input.indexOf(">", open + 1);
+    if (close === -1) break;
+    if (close === open + 1) {
+      output += input.slice(position, open + 1);
+      position = open + 1;
+      continue;
+    }
+    output += `${input.slice(position, open)} `;
+    position = close + 1;
+  }
+  return output + input.slice(position);
+}
 const TITLE_PATTERN = /<title\b[^>]*>([\s\S]*?)<\/title>/i;
 
 function decodeEntities(input: string): string {
@@ -73,10 +95,9 @@ function decodeEntities(input: string): string {
  * @returns Clean text.
  */
 export function htmlToCleanText(html: string): string {
-  const stripped = html
-    .replace(COMMENT_PATTERN, " ")
-    .replace(STRIP_BLOCK_PATTERN, " ")
-    .replace(TAG_PATTERN, " ");
+  const stripped = replaceTags(
+    html.replace(COMMENT_PATTERN, " ").replace(STRIP_BLOCK_PATTERN, " "),
+  );
   return decodeEntities(stripped)
     .replace(/\r\n?/g, "\n")
     .replace(/[ \t\f\v]+/g, " ")
@@ -90,7 +111,7 @@ export function htmlToCleanText(html: string): string {
 function extractHtmlTitle(html: string): string | undefined {
   const match = TITLE_PATTERN.exec(html);
   if (!match?.[1]) return undefined;
-  const title = decodeEntities(match[1].replace(TAG_PATTERN, " ")).replace(/\s+/g, " ").trim();
+  const title = decodeEntities(replaceTags(match[1])).replace(/\s+/g, " ").trim();
   return title || undefined;
 }
 

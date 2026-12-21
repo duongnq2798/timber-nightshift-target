@@ -167,10 +167,8 @@ export function parseRubricResult(content: string): {
   result: VlmRubricResult | null;
   parseError: string | null;
 } {
-  const stripped = content
-    .trim()
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "");
+  const unfenced = content.trim().replace(/^```(?:json)?\s*/i, "");
+  const stripped = unfenced.endsWith("```") ? unfenced.slice(0, -3).trimEnd() : unfenced;
   const start = stripped.indexOf("{");
   const end = stripped.lastIndexOf("}");
   if (start === -1 || end < start) {

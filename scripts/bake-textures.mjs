@@ -46,7 +46,7 @@ const SEED_OFFSET = Math.trunc(Number(argValue("--seed-offset") ?? 0));
 // ---------------------------------------------------------------------------
 
 function hash2(ix, iy, seed) {
-  let h = (seed + SEED_OFFSET) | 0;
+  let h = Math.trunc(seed + SEED_OFFSET);
   h = Math.imul(h ^ ix, 0x27d4eb2d);
   h = Math.imul(h ^ iy, 0x165667b1);
   h ^= h >>> 15;

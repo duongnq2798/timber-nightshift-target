@@ -383,7 +383,7 @@ function parseExistingSourceBlocks(yaml: string): ParsedYamlSource[] {
     if (current === undefined) return;
     const block = current.join("\n");
     const idMatch = /^[^\S\n]+(?:-[^\S\n]+)?id:(.+)$/mu.exec(block);
-    const urlMatch = /^\s+url:\s*(.+)$/mu.exec(block);
+    const urlMatch = /^[^\S\n]+url:\s*(.+)$/mu.exec(block);
     blocks.push({
       id: idMatch?.[1] !== undefined ? unquoteYaml(idMatch[1]) : undefined,
       url: urlMatch?.[1] !== undefined ? unquoteYaml(urlMatch[1]) : undefined,

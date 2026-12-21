@@ -148,6 +148,14 @@ export function labelsForShot(filePath: string, tokens: readonly string[] = []):
   return [fallbackLabel(filePath, tokens)];
 }
 
+function trimUnderscores(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value[start] === "_") start++;
+  while (end > start && value[end - 1] === "_") end--;
+  return value.slice(start, end);
+}
+
 function fallbackLabel(filePath: string, tokens: readonly string[]): string {
   let stem = path.basename(filePath, path.extname(filePath)).toLowerCase();
   stem = stem.replace(/^\d+[-_\s]*/, "");
@@ -155,7 +163,7 @@ function fallbackLabel(filePath: string, tokens: readonly string[]): string {
     if (stem === token) continue;
     stem = stem.split(token).join("-");
   }
-  const cleaned = stem.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  const cleaned = trimUnderscores(stem.replace(/[^a-z0-9]+/g, "_"));
   return cleaned.length > 0 ? cleaned : "view";
 }
 

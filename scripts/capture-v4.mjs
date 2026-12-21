@@ -109,7 +109,8 @@ async function main() {
   let server;
   if (!(await reachable(baseUrl))) {
     console.log(`Starting dev server on port ${port}...`);
-    server = spawn("npm", ["run", "dev", "--", "--port", String(port)], {
+    const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
+    server = spawn(process.execPath, [nextBin, "dev", "--port", String(port)], {
       cwd: root,
       stdio: "inherit",
       detached: true,

@@ -181,8 +181,8 @@ export async function readMonumentNames(
   } catch {
     return {};
   }
-  const vi = /^ {4}vi:\s*(.+)$/mu.exec(yaml)?.[1];
-  const en = /^ {4}en:\s*(.+)$/mu.exec(yaml)?.[1];
+  const vi = /^ {4}vi:\s*(\S.*)$/mu.exec(yaml)?.[1];
+  const en = /^ {4}en:\s*(\S.*)$/mu.exec(yaml)?.[1];
   return {
     ...(vi ? { vi: unquote(vi) } : {}),
     ...(en ? { en: unquote(en) } : {}),

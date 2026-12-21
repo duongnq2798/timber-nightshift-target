@@ -207,11 +207,21 @@ function buildContentBlocks(
   return content;
 }
 
+function extractFencedBody(text: string): string | null {
+  const open = text.indexOf("```");
+  if (open === -1) return null;
+  let start = open + 3;
+  if (text.slice(start, start + 4).toLowerCase() === "json") start += 4;
+  while (start < text.length && /\s/.test(text.charAt(start))) start += 1;
+  const close = text.indexOf("```", start);
+  if (close === -1) return null;
+  return text.slice(start, close);
+}
+
 function extractJsonCandidate(rawText: string): string | null {
   const text = rawText.trim();
   if (!text) return null;
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
-  const body = (fenced?.[1] ?? text).trim();
+  const body = (extractFencedBody(text) ?? text).trim();
   const start = body.indexOf("{");
   const end = body.lastIndexOf("}");
   if (start === -1 || end <= start) return null;

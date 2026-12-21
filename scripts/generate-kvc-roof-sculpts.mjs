@@ -573,9 +573,9 @@ async function main() {
   }
   if (apiKey !== null && balanceBefore !== null) {
     const balanceAfter = await fetchBalance(apiKey);
-    console.log(
-      `Meshy balance after: ${balanceAfter} credits (spent ${balanceBefore - balanceAfter})`,
-    );
+    const afterLabel = String(balanceAfter).replace(/[\r\n]/g, "");
+    const spentLabel = String(balanceBefore - balanceAfter).replace(/[\r\n]/g, "");
+    console.log(`Meshy balance after: ${afterLabel} credits (spent ${spentLabel})`);
   }
 }
 

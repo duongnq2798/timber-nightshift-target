@@ -142,9 +142,10 @@ function slugify(input: string, maxLength = 50): string {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
-    .slice(0, maxLength)
-    .replace(/-+$/g, "");
-  return slug || "item";
+    .slice(0, maxLength);
+  let end = slug.length;
+  while (end > 0 && slug[end - 1] === "-") end--;
+  return slug.slice(0, end) || "item";
 }
 
 function hostnameOf(url: string): string {

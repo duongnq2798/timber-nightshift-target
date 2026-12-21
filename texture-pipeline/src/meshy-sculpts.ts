@@ -189,7 +189,7 @@ function resolveDeps(deps: MeshyDeps): ResolvedDeps {
     fetchImpl: deps.fetchImpl ?? fetch,
     sleep:
       deps.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
-    log: deps.log ?? ((line) => console.log(line)),
+    log: deps.log ?? ((line) => console.log(line.replace(/[\r\n]+/g, " "))),
     now: deps.now ?? (() => Date.now()),
   };
 }

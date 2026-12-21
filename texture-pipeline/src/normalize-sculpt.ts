@@ -362,15 +362,17 @@ function clearSceneNodes(doc: Document): Scene {
   return scene;
 }
 
+const DEFAULT_CORNER_NODE_SPEC: CornerNodeSpec = {
+  id: "dauDao",
+  cornerCentreM: DAODAO_CORNER_CENTRE_M,
+  baseYM: DAODAO_BASE_Y_M,
+  corners: DAODAO_CORNERS,
+};
+
 /** Replace the scene contents with corner nodes sharing the one mesh. */
 export function createDauDaoCorners(
   doc: Document,
-  spec: CornerNodeSpec = {
-    id: "dauDao",
-    cornerCentreM: DAODAO_CORNER_CENTRE_M,
-    baseYM: DAODAO_BASE_Y_M,
-    corners: DAODAO_CORNERS,
-  },
+  spec: CornerNodeSpec = DEFAULT_CORNER_NODE_SPEC,
 ): void {
   const mesh = requireSingleMesh(doc, spec.id);
   const scene = clearSceneNodes(doc);

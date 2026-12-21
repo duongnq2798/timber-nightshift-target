@@ -148,7 +148,7 @@ function preview(text: string, limit = 200): string {
 function extractJsonObject(rawText: string): string | null {
   const text = rawText.trim();
   if (!text) return null;
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
+  const fenced = /```(?:json)?([\s\S]*?)```/i.exec(text);
   const body = (fenced?.[1] ?? text).trim();
   const start = body.indexOf("{");
   const end = body.lastIndexOf("}");

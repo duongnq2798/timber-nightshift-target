@@ -191,9 +191,28 @@ function trimDashes(input: string, leading = true): string {
   return input.slice(start, end);
 }
 
+function stripTags(input: string): string {
+  let out = "";
+  let pos = 0;
+  let lt = input.indexOf("<", pos);
+  while (lt !== -1) {
+    const gt = input.indexOf(">", lt + 1);
+    if (gt === -1) break;
+    if (gt === lt + 1) {
+      // "<>" is not a tag: keep the "<" and continue after it.
+      out += input.slice(pos, lt + 1);
+      pos = lt + 1;
+    } else {
+      out += input.slice(pos, lt);
+      pos = gt + 1;
+    }
+    lt = input.indexOf("<", pos);
+  }
+  return out + input.slice(pos);
+}
+
 function stripHtml(input: string): string {
-  return input
-    .replace(/<[^>]+>/g, "")
+  return stripTags(input)
     .replace(/&nbsp;/g, " ")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")

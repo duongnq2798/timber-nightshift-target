@@ -372,6 +372,27 @@ function unquoteYaml(value: string): string {
 }
 
 /**
+ * Find the raw value of the first indented `id:` (optionally `- id:`) line in a block.
+ * Scanned per line without regex backtracking.
+ */
+function findIdValue(block: string): string | undefined {
+  for (const line of block.split("\n")) {
+    const body = line.trimStart();
+    if (body.length === line.length) continue;
+    let key = body;
+    if (key.startsWith("-")) {
+      const afterDash = key.slice(1);
+      key = afterDash.trimStart();
+      if (key.length === afterDash.length) continue;
+    }
+    if (!key.startsWith("id:")) continue;
+    const value = key.slice(3);
+    if (value.length > 0) return value;
+  }
+  return undefined;
+}
+
+/**
  * Parse the `sources:` list of an existing sources.yaml into raw blocks so merging keeps
  * every existing entry, including fields this writer does not emit.
  */
@@ -382,10 +403,10 @@ function parseExistingSourceBlocks(yaml: string): ParsedYamlSource[] {
   const flush = (): void => {
     if (current === undefined) return;
     const block = current.join("\n");
-    const idMatch = /^[^\S\n]+(?:-[^\S\n]+)?id:(.+)$/mu.exec(block);
+    const idValue = findIdValue(block);
     const urlMatch = /^[^\S\n]+url:\s*(.+)$/mu.exec(block);
     blocks.push({
-      id: idMatch?.[1] !== undefined ? unquoteYaml(idMatch[1]) : undefined,
+      id: idValue !== undefined ? unquoteYaml(idValue) : undefined,
       url: urlMatch?.[1] !== undefined ? unquoteYaml(urlMatch[1]) : undefined,
       block,
     });

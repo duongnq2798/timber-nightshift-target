@@ -51,8 +51,28 @@ function decodeBasicEntities(input: string): string {
     .replace(/&amp;/g, "&");
 }
 
+function removeTags(input: string): string {
+  let out = "";
+  let pos = 0;
+  for (;;) {
+    const start = input.indexOf("<", pos);
+    if (start === -1) break;
+    const end = input.indexOf(">", start + 1);
+    if (end === -1) break;
+    if (end === start + 1) {
+      // "<>" is not a tag; keep "<" and continue scanning after it.
+      out += input.slice(pos, start + 1);
+      pos = start + 1;
+      continue;
+    }
+    out += input.slice(pos, start);
+    pos = end + 1;
+  }
+  return out + input.slice(pos);
+}
+
 function stripHtml(input: string): string {
-  return decodeBasicEntities(input.replace(/<[^>]+>/g, ""))
+  return decodeBasicEntities(removeTags(input))
     .replace(/\s+/g, " ")
     .trim();
 }

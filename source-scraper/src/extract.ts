@@ -255,11 +255,15 @@ function ensureBilingualNote(
   return { vi: vi || fallbackVi, en: en || fallbackEn };
 }
 
+const QUOTE_CHARS = new Set(["\"", "'", "“", "”", "‘", "’"]);
+
 function cleanQuote(quote: string): string {
-  return quote
-    .trim()
-    .replace(/^["'“”‘’]+|["'“”‘’]+$/g, "")
-    .trim();
+  const trimmed = quote.trim();
+  let start = 0;
+  let end = trimmed.length;
+  while (start < end && QUOTE_CHARS.has(trimmed[start])) start += 1;
+  while (end > start && QUOTE_CHARS.has(trimmed[end - 1])) end -= 1;
+  return trimmed.slice(start, end).trim();
 }
 
 export function normalizeExtractedParam(args: {

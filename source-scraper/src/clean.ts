@@ -112,8 +112,14 @@ export function normalizeText(text: string): string {
 function cleanTitle(rawTitle: string): string {
   const normalized = normalizeText(rawTitle);
   if (!normalized) return "";
-  const firstSegment = normalized.split(/\s+\|\s+/)[0];
-  return firstSegment.trim();
+  let end = normalized.length;
+  for (let i = normalized.indexOf("|"); i !== -1; i = normalized.indexOf("|", i + 1)) {
+    if (i > 0 && /\s/.test(normalized[i - 1]) && /\s/.test(normalized[i + 1] ?? "")) {
+      end = i;
+      break;
+    }
+  }
+  return normalized.slice(0, end).trim();
 }
 
 /**

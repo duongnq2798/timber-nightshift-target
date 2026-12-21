@@ -136,14 +136,16 @@ function maxTier(current: DiscoveryTier, next: DiscoveryTier): DiscoveryTier {
 }
 
 function slugify(input: string, maxLength = 50): string {
-  const slug = input
+  const sliced = input
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
-    .slice(0, maxLength)
-    .replace(/-+$/g, "");
+    .slice(0, maxLength);
+  let end = sliced.length;
+  while (end > 0 && sliced[end - 1] === "-") end--;
+  const slug = sliced.slice(0, end);
   return slug || "item";
 }
 

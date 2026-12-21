@@ -93,6 +93,14 @@ function unavailable(): TinyFishUnavailable {
   return { available: false, reason: TINYFISH_UNAVAILABLE_REASON };
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 async function postTinyFish(
   endpoint: string,
   body: Record<string, unknown>,
@@ -100,7 +108,7 @@ async function postTinyFish(
   options: TinyFishOptions,
 ): Promise<unknown> {
   const fetchImpl = options.fetchImpl ?? fetch;
-  const baseUrl = (options.baseUrl ?? TINYFISH_DEFAULT_BASE_URL).replace(/\/+$/, "");
+  const baseUrl = stripTrailingSlashes(options.baseUrl ?? TINYFISH_DEFAULT_BASE_URL);
   const response = await fetchImpl(`${baseUrl}${endpoint}`, {
     method: "POST",
     headers: {

@@ -194,7 +194,7 @@ function sealSvg() {
 
 function pillSvg(x, y, width, label, filled) {
   const fill = filled ? FRAME : "none";
-  const stroke = filled ? FRAME : FRAME;
+  const stroke = FRAME;
   const text = filled ? PAPER : INK;
   return `
     <rect x="${x}" y="${y}" width="${width}" height="36" rx="18"

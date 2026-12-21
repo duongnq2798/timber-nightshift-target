@@ -212,7 +212,7 @@ export function unquote(value: string): string {
     const end = trimmed.lastIndexOf("'");
     return (end > 0 ? trimmed.slice(1, end) : trimmed.slice(1)).replace(/''/gu, "'");
   }
-  return trimmed.replace(/\s+#.*$/u, "").trim();
+  return trimmed.replace(/\s#.*$/u, "").trim();
 }
 
 /**

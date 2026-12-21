@@ -90,7 +90,7 @@ export function parseJsonContent(content: string): unknown {
   const trimmed = content
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/i, "")
+    .replace(/```$/, "")
     .trim();
 
   try {

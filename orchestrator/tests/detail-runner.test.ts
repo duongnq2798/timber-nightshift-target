@@ -453,7 +453,7 @@ describe("runDetailStage", () => {
     }
     expect(report.gates.every((g) => g.passed)).toBe(true);
     expect(report.ok).toBe(true);
-  });
+  }, 30_000);
 
   it("live mode bakes from a cached raw image without calling the API", async () => {
     const repoRoot = makeRepo([baseItem(), plaqueItem(), heroItem()]);

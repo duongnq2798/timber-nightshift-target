@@ -120,7 +120,7 @@ export function buildComponentDetailAuditPrompt(
 function extractJsonText(rawText: string): unknown {
   const text = rawText.trim();
   if (!text) throw new Error("VLM component audit reply was empty");
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
+  const fenced = /```(?:json)?([\s\S]*?)```/i.exec(text);
   const body = (fenced?.[1] ?? text).trim();
   try {
     return JSON.parse(body);

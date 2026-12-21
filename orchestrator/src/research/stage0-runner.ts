@@ -153,9 +153,10 @@ export function parseCuratedSources(
     }
   };
   for (const line of yaml.split(/\r?\n/u)) {
-    const match = /^\s{2}(-\s)?\s*([a-z_]+):\s*(.*)$/u.exec(line);
+    const match = /^\s{2}(-\s)?\s*([a-z_]+):\s*(?:(\S.*))?$/u.exec(line);
     if (!match) continue;
-    const [, dash, key, rawValue] = match as unknown as [string, string | undefined, string, string];
+    const [, dash, key, value] = match as unknown as [string, string | undefined, string, string | undefined];
+    const rawValue = value ?? "";
     if (dash) {
       flush();
       current = {};

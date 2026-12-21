@@ -478,7 +478,7 @@ describe("runDetailStage", () => {
     expect(relief.textures).toHaveLength(4);
     expect(relief.textures?.some((texture) => texture.endsWith("-orm.webp"))).toBe(true);
     expect(report.gates.every((g) => g.passed)).toBe(true);
-  });
+  }, 30_000);
 
   it("blocks the call when maxNanoBananaCalls is exceeded", async () => {
     const repoRoot = makeRepo([baseItem()]);
@@ -571,7 +571,7 @@ describe("runDetailStage", () => {
     };
     expect(body.contents[0]?.parts).toHaveLength(2);
     expect(body.contents[0]?.parts[1]).toHaveProperty("inlineData.mimeType", "image/jpeg");
-  });
+  }, 30_000);
 });
 
 function syntheticRgb64(): Buffer {

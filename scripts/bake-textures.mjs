@@ -39,7 +39,7 @@ const outDir = outArg
 const sourceDir = argValue("--sources");
 const skipCc0 = process.argv.includes("--skip-cc0") || sourceDir === null;
 /** Test hook: shifts every noise seed so seed-sensitivity can be verified. */
-const SEED_OFFSET = Number(argValue("--seed-offset") ?? 0) | 0;
+const SEED_OFFSET = Math.trunc(Number(argValue("--seed-offset") ?? 0));
 
 // ---------------------------------------------------------------------------
 // Deterministic noise (same family as the old runtime generators)

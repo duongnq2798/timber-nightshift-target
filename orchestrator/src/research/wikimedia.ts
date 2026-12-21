@@ -178,11 +178,17 @@ function slugify(input: string, maxLength = 60): string {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, maxLength)
-    .replace(/-+$/g, "");
-  return slug || "photo";
+    .replace(/[^a-z0-9]+/g, "-");
+  const trimmed = trimDashes(slug).slice(0, maxLength);
+  return trimDashes(trimmed, false) || "photo";
+}
+
+function trimDashes(input: string, leading = true): string {
+  let start = 0;
+  let end = input.length;
+  while (leading && start < end && input[start] === "-") start++;
+  while (end > start && input[end - 1] === "-") end--;
+  return input.slice(start, end);
 }
 
 function stripHtml(input: string): string {

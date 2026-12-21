@@ -553,7 +553,8 @@ async function main() {
   if (!options.fromRaw) {
     apiKey = requireApiKey();
     balanceBefore = await fetchBalance(apiKey);
-    console.log(`Meshy balance before: ${balanceBefore} credits`);
+    const balanceLabel = String(balanceBefore).replace(/[\r\n]/g, "");
+    console.log(`Meshy balance before: ${balanceLabel} credits`);
   }
   for (const asset of assets) {
     console.log(`${asset.id} — ${asset.label}`);

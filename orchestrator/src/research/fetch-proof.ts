@@ -116,10 +116,12 @@ function extractHtmlTitle(html: string): string | undefined {
 }
 
 function sanitizeId(id: string): string {
-  const cleaned = id
-    .replace(/[^A-Za-z0-9._-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
+  const replaced = id.replace(/[^A-Za-z0-9._-]+/g, "-");
+  let start = 0;
+  let end = replaced.length;
+  while (start < end && replaced[start] === "-") start++;
+  while (end > start && replaced[end - 1] === "-") end--;
+  const cleaned = replaced.slice(start, end).slice(0, 80);
   return cleaned || "source";
 }
 
